@@ -3,11 +3,17 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --foreground-light: #3e3e3e;
+  --foreground-silence: #999999;
+  --border: #dddddd;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-light: var(--foreground-light);
+  --color-foreground-silence: var(--foreground-silence);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,6 +22,9 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --foreground-light: #cccccc;
+    --foreground-silence: #aaaaaa;
+    --border: #333333;
   }
 }
 
