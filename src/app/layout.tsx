@@ -18,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       className={`${poppins.className} h-full antialiased`}
     >
-      <body className="min-h-[300vh] flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

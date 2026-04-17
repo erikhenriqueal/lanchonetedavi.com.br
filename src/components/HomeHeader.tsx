@@ -1,4 +1,4 @@
-import { Handbag, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import ImagePlaceholder from "./ImagePlaceholder";
 
@@ -17,17 +17,11 @@ export default function HomeHeader({ title, description }: HomeHeaderProps) {
       </div>
       <div className="relative mt-12 left-0 z-10 w-full max-w-xl mx-auto px-4">
         {/* Avatar */}
-        <div className="w-32 h-32 mx-auto translate-y-1/2 bg-background rounded-full border-[1] border-border z-10">
+        <div className="w-32 h-32 mx-auto translate-y-1/4 bg-background rounded-full border-[1] border-border z-10">
           <ImagePlaceholder color="#aaa" />
         </div>
         {/* Card */}
-        <div className="w-full pb-8 bg-background rounded-3xl border-[1] border-border shadow-lg">
-          <div className="relative mb-20">
-            <div className="absolute w-full p-4">
-              <Search className="float-left" />
-              <Handbag className="float-right" />
-            </div>
-          </div>
+        <div className="w-full py-8 bg-background rounded-3xl border-[1] border-border shadow-lg">
           <div>
             <h1 className="text-xl font-bold text-center text-foreground">
               {title}
@@ -37,6 +31,16 @@ export default function HomeHeader({ title, description }: HomeHeaderProps) {
             </span>
           </div>
         </div>
+        {/* Search */}
+        <label htmlFor="menu-search-input" className="w-full flex flex-row justify-between items-center mt-4 px-4 py-2 bg-background border-2 border-border rounded-3xl shadow-lg text-lg text-foreground">
+          <input
+            id="menu-search-input"
+            className="outline-none"
+            type="text"
+            placeholder="Pesquisar itens do menu..."
+          />
+          <Search className="float-left" />
+        </label>
       </div>
     </header>
   );
