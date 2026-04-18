@@ -1,17 +1,8 @@
+import { formatBRL } from "@/lib/number";
 import ImagePlaceholder from "./ImagePlaceholder"
+import { OrderItem } from "@/sampleData";
 
-export interface OrderItemDetailsProps {
-  label: string;
-  price: string;
-  additionals?: {
-    label: string;
-    price: string;
-  }[];
-  notes?: string;
-  totalPrice?: string;
-}
-
-export default function OrderItemDetails({ label, price, additionals, notes, totalPrice }: OrderItemDetailsProps) {
+export default function OrderItemDetails({ label, price, additionals, notes, totalPrice }: Omit<OrderItem, "itemId" | "description" | "additionalsChoices">) {
   return (
     <div
       // onClick={onClick}
@@ -33,7 +24,7 @@ export default function OrderItemDetails({ label, price, additionals, notes, tot
         <div className="w-full h-24 flex flex-col justify-between">
           <div className="h-full flex flex-col justify-between text-lg text-right">
             <span className="text-foreground font-bold line-clamp-2 break-all">{label}</span>
-            <span className="text-foreground font-medium">{price}</span>
+            <span className="text-foreground font-medium">{formatBRL(price)}</span>
           </div>
         </div>
       </div>
@@ -46,7 +37,7 @@ export default function OrderItemDetails({ label, price, additionals, notes, tot
             additionals.map((additional, i) => (
               <div key={i} className="flex flex-row justify-between">
                 <span className="text-sm font-light text-foreground-light">+ {additional.label}</span>
-                <span className="text-sm font-semibold text-foreground-light">{additional.price}</span>
+                <span className="text-sm font-semibold text-foreground-light">{formatBRL(additional.price)}</span>
               </div>
             ))
           }
@@ -60,7 +51,7 @@ export default function OrderItemDetails({ label, price, additionals, notes, tot
         ) : null}
         {/* Total Price */}
         {additionals?.length ? <div className="border-t border-border pt-4 text-right">
-          <span className="text-lg font-bold text-foreground-light">Total: {totalPrice}</span>
+          <span className="text-lg font-bold text-foreground-light">Total: {formatBRL(totalPrice)}</span>
         </div> : null}
       </div> : null}
     </div>

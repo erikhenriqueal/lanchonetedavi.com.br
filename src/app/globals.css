@@ -2,6 +2,8 @@
 
 :root {
   --background: #ffffff;
+  --background-light: #e5e5e5;
+  --background-silence: #cbcbcb;
   --foreground: #171717;
   --foreground-light: #3e3e3e;
   --foreground-silence: #999999;
@@ -14,6 +16,8 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-light: var(--background-light);
+  --color-background-silence: var(--background-silence);
   --color-foreground: var(--foreground);
   --color-foreground-light: var(--foreground-light);
   --color-foreground-silence: var(--foreground-silence);
@@ -23,16 +27,6 @@
 
   --color-border: var(--border-color);
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --foreground-light: #cccccc;
-    --foreground-silence: #aaaaaa;
-    --border-color: #333333;
-  }
-} */
 
 body {
   background: var(--background);
