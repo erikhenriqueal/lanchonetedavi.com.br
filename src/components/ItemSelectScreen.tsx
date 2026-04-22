@@ -7,12 +7,15 @@ import { formatBRL } from "@/lib/number";
 
 import PopUpScreen from "./PopUpScreen";
 import ImagePlaceholder from "./ImagePlaceholder";
+import { useOrderItems } from "@/hooks/useLocalStorage";
 
 export type ItemSelectScreenProps = MenuItem & {
   onClose: () => void;
 }
 
 export default function ItemSelectScreen({ itemId, label, description, price, onClose }: ItemSelectScreenProps) {
+  const { addOrderItems } = useOrderItems();
+
   const itemAdditionals = getMenuItemById(itemId)?.additionalsChoices || [];
 
   const [additionals, setAdditionals] = useState<{ itemId: string; amount: number; }[]>([]);
@@ -33,7 +36,7 @@ export default function ItemSelectScreen({ itemId, label, description, price, on
   const handleAdditionalDecrease = (adtId: string) => setAdditionals(adts => {
     const target = adts.find(adt => adt.itemId === adtId);
     if (target) return adts.map(a => a.itemId === adtId ? { ...a, amount: parseAdditionalAmount(a.amount - 1) } : a);
-    return [...adts, { itemId: adtId, amount: 1 }];
+    return [...adts, { itemId: adtId, amount: 0 }];
   });
 
   return (
@@ -68,15 +71,15 @@ export default function ItemSelectScreen({ itemId, label, description, price, on
                       <span className="w-max text-xl font-bold whitespace-nowrap">{formatBRL(adt.price * (selectedAdt?.amount || 1))}</span>
                       <div className="w-max *:inline-block space-x-2">
                         <button
-                          className="aspect-square p-1 bg-background-light text-primary text-sm rounded-full border-2 border-background-silence cursor-pointer"
+                          className="aspect-square p-1 bg-background-light text-primary text-sm rounded-full border-2 border-background-silence cursor-pointer disabled:text-background-silence disabled:opacity-75"
                           onClick={() => handleAdditionalDecrease(adt.itemId)}
-                          disabled={selectedAdt && selectedAdt.amount <= 0}
+                          disabled={!selectedAdt || selectedAdt.amount <= 0}
                         >
                           <Minus size={16} />
                         </button>
                         <span className="text-lg text-foreground-light">{selectedAdt?.amount || 0}</span>
                         <button
-                          className="aspect-square p-1 bg-primary text-white text-sm rounded-full border-2 border-primary-silence cursor-pointer"
+                          className="aspect-square p-1 bg-primary text-white text-sm rounded-full border-2 border-primary-silence cursor-pointer disabled:text-primary-silence disabled:opacity-75"
                           onClick={() => handleAdditionalIncrease(adt.itemId)}
                           disabled={selectedAdt && selectedAdt.amount >= 9}
                         >
@@ -97,7 +100,10 @@ export default function ItemSelectScreen({ itemId, label, description, price, on
             <div>
               <span className="text-lg font-bold text-foreground-light float-right">Total: {formatBRL(calculateTotalPrice())}</span>
             </div>
-            <button className="w-max py-4 px-6 bg-primary rounded-3xl border-2 border-primary-silence shadow-lg text-2xl font-bold text-white">
+            <button
+              onClick={() => { }}
+              className="w-max py-4 px-6 bg-primary rounded-3xl border-2 border-primary-silence shadow-lg text-2xl font-bold text-white"
+            >
               Finalizar
             </button>
           </div>

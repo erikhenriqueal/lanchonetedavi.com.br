@@ -35,11 +35,11 @@ export default function HomeHeader({ title, description }: HomeHeaderProps) {
         <label htmlFor="menu-search-input" className="w-full flex flex-row justify-between items-center mt-4 px-4 py-2 bg-background border-2 border-border rounded-3xl shadow-lg text-lg text-foreground">
           <input
             id="menu-search-input"
-            className="outline-none"
+            className="w-full outline-none"
             type="text"
             placeholder="Pesquisar itens do menu..."
           />
-          <Search className="float-left" />
+          <Search className="float-left cursor-pointer" />
         </label>
       </div>
     </header>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { type MenuItem, type OrderItem, getMenuItemById, getMenuItems } from "@/sampleData";
 
@@ -9,43 +9,44 @@ import OrderReviewScreen from "@/components/OrderReviewScreen";
 import FinishOrderButton from "@/components/FinishOrderButton";
 import HomeHeader from "@/components/HomeHeader";
 import HomeMenu from "@/components/HomeMenu";
-import { randomInt } from "@/lib/number";
+// import { randomInt } from "@/lib/number";
+import { useLocalStorage, useOrderItems } from "@/hooks/useLocalStorage";
 
 export default function Home() {
-  const generateRandomOrderItem = (): OrderItem => {
-    const additionalsOptions = [
-      {
-        label: "Extra Queijo",
-        price: 3.00,
-      }, {
-        label: "Bacon",
-        price: 4.00,
-      }, {
-        label: "Molho Especial",
-        price: 2.50,
-      }
-    ];
+  // const generateRandomOrderItem = (): OrderItem => {
+  //   const additionalsOptions = [
+  //     {
+  //       label: "Extra Queijo",
+  //       price: 3.00,
+  //     }, {
+  //       label: "Bacon",
+  //       price: 4.00,
+  //     }, {
+  //       label: "Molho Especial",
+  //       price: 2.50,
+  //     }
+  //   ];
 
-    const notesOptions = [
-      "Sem cebola, por favor.",
-      "Pão sem glúten, se possível.",
-      "Capriche no molho, adoro!",
-      "Pode ser mais apimentado?",
-      "Sem maionese, obrigado.",
-    ];
+  //   const notesOptions = [
+  //     "Sem cebola, por favor.",
+  //     "Pão sem glúten, se possível.",
+  //     "Capriche no molho, adoro!",
+  //     "Pode ser mais apimentado?",
+  //     "Sem maionese, obrigado.",
+  //   ];
 
-    const items = getMenuItems();
+  //   const items = getMenuItems();
 
-    const item = items[randomInt(0, items.length - 1)];
-    const additionals = randomInt(0, 3) === 0 ? [additionalsOptions[randomInt(0, additionalsOptions.length - 1)]] : undefined;
-    const notes = randomInt(0, 3) === 0 ? notesOptions[randomInt(0, notesOptions.length - 1)] : undefined;
+  //   const item = items[randomInt(0, items.length - 1)];
+  //   const additionals = randomInt(0, 3) === 0 ? [additionalsOptions[randomInt(0, additionalsOptions.length - 1)]] : undefined;
+  //   const notes = randomInt(0, 3) === 0 ? notesOptions[randomInt(0, notesOptions.length - 1)] : undefined;
 
-    const totalPrice = additionals?.length ? item.price + additionals.reduce((p, c) => p + c.price, 0) : item.price;
+  //   const totalPrice = additionals?.length ? item.price + additionals.reduce((p, c) => p + c.price, 0) : item.price;
 
-    return { ...item, additionals, notes, totalPrice };
-  }
+  //   return { ...item, additionals, notes, totalPrice };
+  // }
 
-  const orderItems = [0, 0, 0].map(() => generateRandomOrderItem());
+  const { getOrderItems, getOrderItemsDetailed } = useOrderItems();
 
   const [isOrderReviewOpen, setIsOrderReviewOpen] = useState(false);
 
@@ -63,13 +64,13 @@ export default function Home() {
       }
 
       {/* Order Details Screen */}
-      {isOrderReviewOpen && <OrderReviewScreen items={orderItems} onClose={() => setIsOrderReviewOpen(false)} />}
+      {isOrderReviewOpen && <OrderReviewScreen items={getOrderItemsDetailed()} onClose={() => setIsOrderReviewOpen(false)} />}
 
       {/* Finish Order Button */}
       {
-        orderItems.length &&
+        getOrderItems().length &&
         <FinishOrderButton
-          length={orderItems.length}
+          length={getOrderItems().length}
           onClick={() => setIsOrderReviewOpen(true)}
         />
       }

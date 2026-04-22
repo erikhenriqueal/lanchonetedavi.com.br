@@ -13,6 +13,7 @@ export default function HomeMenu({
 }) {
   const [selectedCategory, setSelectedCategory] = useState<string>(window.location.hash ? window.location.hash.substring(1) : categories[0].categoryId);
 
+
   // Calculate Navbar Height for Scroll Margin
   const catNavbarRef = useRef<HTMLDivElement>(null);
   const [navbarHeight, setNavbarHeight] = useState(0);
@@ -22,6 +23,7 @@ export default function HomeMenu({
       setNavbarHeight(catNavbarRef.current.offsetHeight);
     }
   }, []);
+
 
   // Categories Navbar Scroll Handling
   const categoriesNavRef = useRef<HTMLElement>(null);
@@ -73,6 +75,9 @@ export default function HomeMenu({
   };
 
   const categoriesList = categories.map(c => ({ id: c.categoryId, label: c.label }));
+
+
+  // Handling Orders
 
   return (
     <main className="w-full px-4 pb-40">

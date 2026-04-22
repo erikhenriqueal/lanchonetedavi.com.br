@@ -294,9 +294,13 @@ export function getMenuItemById(itemId: string): MenuItem | undefined {
   return getMenuItems().find((item) => item.itemId === itemId);
 }
 
+
+
 export interface OrderItem extends MenuItem {
   additionals?: {
+    itemId: string;
     label: string;
+    amount: string;
     price: number;
   }[];
   notes?: string;
