@@ -1,13 +1,14 @@
+export interface Location {
+  street: string;
+  neighborhood: string;
+  city: string;
+  state: string;
+}
+
 export type CEPResponse =
   | {
       code: "0";
-      data: {
-        cep: string;
-        street: string;
-        neighborhood: string;
-        city: string;
-        state: string;
-      };
+      data: Location & { cep: string };
     }
   | {
       code: `${number}`;

@@ -1,12 +1,11 @@
-import { fetchCEP } from "@/lib/cep";
+import { fetchCEP, type Location } from "@/lib/cep";
 
-export interface Address {
-  number: string | null;
-  street: string | null;
-  neighborhood: string | null;
-  city: string | null;
-  state: string | null;
-}
+export type FullAddress = Location & {
+  number: string;
+  addr2: string;
+};
+
+export type Address = Partial<FullAddress>;
 
 export function useCEPInput() {
   const format = (value: string) => {
@@ -18,28 +17,25 @@ export function useCEPInput() {
     return limitedDigits;
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    setCEP: (v: string) => void,
-  ) => setCEP(format(e.target.value));
+  const handleChange = (value: string, setCEP: (v: string) => void) =>
+    setCEP(format(value));
 
   const handleBlur = async (
-    e: React.FocusEvent<HTMLInputElement>,
-    setCEP: (v: string) => void,
-    setAddress: (v: { [key in keyof Address]: string }) => void,
+    value: string,
+    setCEP: (newState: string) => void,
+    setAddress: (newState: FullAddress) => void,
     setCEPFetchStatus: (v: "idle" | "fetching" | "fetched" | "error") => void,
   ) => {
-    const formattedCEP = format(e.target.value);
+    const formattedCEP = format(value);
     setCEP(formattedCEP);
 
     setCEPFetchStatus("fetching");
 
     return fetchCEP(formattedCEP)
       .then((res) => {
-        console.log(res);
         setCEPFetchStatus("fetched");
         if ("data" in res) {
-          setAddress({ number: "", ...res.data });
+          setAddress({ number: "", addr2: "", ...res.data });
           setCEPFetchStatus("idle");
         }
 

@@ -1,6 +1,6 @@
-import ImagePlaceholder from "./ImagePlaceholder";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 
-export interface MenuItemCardProps {
+export interface ItemCardProps {
   label: string;
   description: string;
   price: string;
@@ -8,7 +8,12 @@ export interface MenuItemCardProps {
   onClick?: () => void;
 }
 
-export default function MenuItemCard({ label, description, price, onClick }: MenuItemCardProps) {
+export function ItemCard({
+  label,
+  description,
+  price,
+  onClick,
+}: ItemCardProps) {
   return (
     <div
       onClick={onClick}
@@ -26,9 +31,15 @@ export default function MenuItemCard({ label, description, price, onClick }: Men
       </div>
       {/* Information */}
       <div className="max-w-52 h-32 flex flex-col justify-between text-right overflow-hidden">
-        <h2 className="text-foreground text-lg font-bold mb-1 overflow-hidden shrink-0">{label}</h2>
-        <p className="text-muted-foreground text-sm leading-tight overflow-hidden flex-1 min-h-0 self-end">{description}</p>
-        <span className="text-foreground text-2xl font-medium shrink-0 mt-auto">{price}</span>
+        <h2 className="text-foreground text-lg font-bold mb-1 overflow-hidden shrink-0">
+          {label}
+        </h2>
+        <p className="text-muted-foreground text-sm leading-tight overflow-hidden flex-1 min-h-0 self-end">
+          {description}
+        </p>
+        <span className="text-foreground text-2xl font-medium shrink-0 mt-auto">
+          {price}
+        </span>
       </div>
     </div>
   );

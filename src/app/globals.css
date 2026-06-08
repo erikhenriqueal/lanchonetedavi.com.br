@@ -10,6 +10,8 @@
 
   --primary: #e45c55;
   --primary-silence: #ff7c76;
+  
+  --error: #ff7c76;
 
   --border-color: #dddddd;
 }
@@ -24,6 +26,8 @@
 
   --color-primary: var(--primary);
   --color-primary-silence: var(--primary-silence);
+
+  --color-error: var(--error);
 
   --color-border: var(--border-color);
 }

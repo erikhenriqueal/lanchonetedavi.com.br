@@ -1,14 +1,18 @@
+"use client";
+
 import { MouseEventHandler } from "react";
 import { Handbag } from "lucide-react";
+import { useOrderItems } from "@/hooks/useLocalStorage";
 
 export default function FinishOrderButton({
-  length,
   onClick
 }: {
-  length: number;
   onClick: MouseEventHandler<HTMLDivElement>;
 }) {
+  const { getOrderItems } = useOrderItems();
+  const length = getOrderItems().reduce((prev, curr) => prev + (curr.amount), 0);
   const lengthContentStr = length > 1 ? `${length} Itens` : `${length} Item`;
+
   return (
     <div
       className="w-full fixed bottom-8 left-0 z-20 flex flex-row justify-center items-center p-4"

@@ -1,7 +1,12 @@
 {
-  "name": "fabiocblar-menu.com.br",
-  "version": "0.1.0",
   "private": true,
+  "name": "lanchonetedavi.com.br",
+  "version": "0.1.0",
+  "author": {
+    "name": "Erik H. A. Lima",
+    "email": "erikhalima05@gmail.com",
+    "url": "https://github.com/erikhenriqueal"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,10 +14,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.10.2",
+    "@supabase/supabase-js": "^2.104.1",
     "lucide-react": "^1.8.0",
     "next": "16.2.3",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.7",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
